@@ -15,10 +15,10 @@ Companion book repo (same schema, chapter-by-chapter SQL):
    codespace on main**. The 2-core machine is enough and is covered
    by the free monthly quota. This repo ships a devcontainer with
    Docker-in-Docker, so the `docker` commands below work as-is.
-2. In the codespace terminal, start Trino:
+2. In the codespace terminal, start Presto:
 
    ```bash
-   docker run --name trino -d -p 8080:8080 trinodb/trino:latest
+   docker run --name presto -d -p 8080:8080 prestodb/presto:latest
    ```
 
    First start takes a minute or two while the image downloads and
@@ -26,7 +26,7 @@ Companion book repo (same schema, chapter-by-chapter SQL):
 3. Open the SQL CLI inside the container:
 
    ```bash
-   docker exec -it trino trino --catalog memory --schema default
+   docker exec -it presto presto-cli --catalog memory --schema default
    ```
 
 4. Paste the contents of the four `00-setup/` files in order
@@ -34,7 +34,7 @@ Companion book repo (same schema, chapter-by-chapter SQL):
    `02_seed_lecture_tables.sql`, `03_smoke_test.sql`), then paste
    any lecture file. The smoke test states its expected results —
    if they match, you are set up.
-5. `http://localhost:8080` (forwarded by Codespaces) is the Trino
+5. `http://localhost:8080` (forwarded by Codespaces) is the Presto
    **status UI only** — query list and cluster health, no SQL
    editor. Run SQL in the CLI above.
 6. When you finish, **stop or delete the codespace**
@@ -42,10 +42,6 @@ Companion book repo (same schema, chapter-by-chapter SQL):
    memory catalog does not survive a restart — re-run `00-setup`
    next time; it is idempotent.
 
-Prefer PrestoDB? Swap the image:
-`docker run --name presto -d -p 8080:8080 prestodb/presto:latest`,
-then `docker exec -it presto presto --catalog memory --schema default`.
-All course SQL runs unchanged on either engine.
 
 ## Option 2 — Docker on your own machine
 
@@ -55,8 +51,8 @@ the `.sql` files are on disk:
 
 ```bash
 git clone https://github.com/shanezhang2001/presto-sql-udemy.git
-docker run --name trino -d -p 8080:8080 trinodb/trino:latest
-docker exec -it trino trino --catalog memory --schema default
+docker run --name presto -d -p 8080:8080 prestodb/presto:latest
+docker exec -it presto presto-cli --catalog memory --schema default
 ```
 
 ## Option 3 — Athena or your company's cluster
